@@ -45,7 +45,8 @@
         <nav>
             <a href="index.php">Home</a>
 			<a href="events.php">Events</a>
-            <a href="calander.php">Calander</a>
+            <a href="calendar.php">Calendar</a>
 			<a href="login.php">Login</a>
         </nav>
     </header>
+</body>

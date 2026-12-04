@@ -52,7 +52,7 @@
 				justify-content: space-between;
 			}
 			.container.one{
-				background-color: gray;
+				background-color: lightgray;
 				border-radius: 15px;
 			}
 			.workImg {
@@ -123,5 +123,8 @@
 			</div>
         </div>
 
+		<?php
+            include 'footer.php';
+        ?>
     </body>
 </html>
