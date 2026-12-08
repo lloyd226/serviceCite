@@ -1,0 +1,19 @@
+body {
+  margin: 0;
+}
+.imageContainer {
+  display: flex;
+  position: relative;
+  width: 100%;
+}
+.container {
+  display: flex;
+  margin: 50px;
+  margin-left: 30px;
+  margin-right: 30px;
+  justify-content: space-between;
+}
+.innerContainer {
+  background-color: lightgray;
+  border-radius: 15px;
+}
