@@ -15,7 +15,7 @@
         <script type="module" src="./index.js"></script>
         <script
             async
-            src="https://maps.googleapis.com/maps/api/js?loading=async&key=AIzaSyDj-VE5Y3M53NbVlGZ4dtXXZNhlX2Gyg8o&libraries=maps,marker">
+            src="https://maps.googleapis.com/maps/api/js?loading=async&key=YOUR_KEY&libraries=maps,marker">
 		</script>
     </head>
     <body>
