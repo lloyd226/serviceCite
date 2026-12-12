@@ -5,7 +5,7 @@
       footer {
         display: flex;
         justify-content: space-between;
-        height: 150px;
+        height: 125px;
         background-color: gray;
         color: black;
         align-items: center;
@@ -41,12 +41,14 @@
   <body>
     <!-- Main Navigation Header -->
     <footer>
-      <h1 class="logo"> <img class="logoImg" src="images/logo.png"> <span>ServiceCite </span></h1>
+      <h1 class="logo"> <span>ServiceCite </span></h1>
       <nav class="footerNav">
         <a href="index.php">Home</a>
         <a href="events.php">Events</a>
-        <a href="calander.php">Calander</a>
+        <a href="calendar.php">Calendar</a>
         <a href="login.php">Login</a>
+        <a href="addEvent.php">Add Event</a>
+		<a href="map.php">Map</a> 
       </nav>
     </footer>
   </body>

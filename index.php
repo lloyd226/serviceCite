@@ -18,6 +18,19 @@
 			}
 			p {
 				padding-left: 20px;
+                color: #5c6961;
+                line-height: 1.8;
+                font-size: 16px;
+            }
+			.tag1 {
+				font-size: 42px;
+				color: #a9e5c2;
+				font-weight: bold;
+				text-align: center;
+			}
+			.tag2 {
+				text-align: left;
+				padding-left: 40px;
 			}
 			.imageContainer {
 				position: relative;
@@ -47,8 +60,9 @@
 				top: 30%;
             	left: 18%;
 				color: white;
-				max-width: 300px;
+				max-width: 350px;
 				font-size: 22px;
+				text-align: center;
 			}
 			.container {
 				display: flex;
@@ -97,9 +111,10 @@
 			    overflow: hidden;
 			    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 			    transition: transform 0.3s ease;
-				width: 500px;
-				margin-left: 80px;
+				width: 400px;
+				margin-left: 100px;
 				padding: 50px;
+				border-top: 5px solid #23a66d;
 			}
 
 			.host{
@@ -108,10 +123,18 @@
 			    overflow: hidden;
 			    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
 			    transition: transform 0.3s ease;
-				width: 500px;
-				margin-right: 80px;
+				width: 400px;
+				margin-right: 100px;
 				padding: 50px;
+				border-top: 5px solid #23a66d;
 			}
+
+			.host h3, 
+			.volunteer h3, 
+			.content h1 {
+				text-align: center;
+			}
+			
 			.volunteer:hover{
 				transform: translateY(-8px);
 			}
@@ -132,14 +155,17 @@
 		<div class="imageContainer"> 
 			<img src="images/back1.jpg" alt="Service Image" class="image">
 			<div class="overlay"></div>
-			<div class="tagline"> <span>"To serve, To save"</span> Supporting the Greater Boston Community Through Service </div>
+			<div class="tagline"> 
+				<div class="tag1">To serve, To save</div> 
+				<div class="tag2">Supporting the Greater Boston Community Through Service </div>
+			</div>
 		</div>
 
 		<div class="container one"> 
 			<div class="content">
 				<h1 class="titles"> Who we are</h1>
 		        <p class="paragraph">
-		            We are a nonprofit focused on bla bla bla
+		            Service Cite is a community-driven platform dedicated to bringing people together through service and meaningful action. We connect individuals with local organizations, community initiatives, and volunteer opportunities, making it easier to discover causes, get involved, and give back. Whether someone is looking to volunteer their time, develop new skills, or support an organization making a difference, Service Cite provides a centralized space to find opportunities and build connections. Our goal is to strengthen communities by encouraging collaboration, making service more accessible, and helping people turn their willingness to help into meaningful action. We believe that everyone has something valuable to contribute and that even the smallest efforts can create a lasting impact when people work together.
 		        </p>
 			</div>
 			<div class="container work"> <img class="workImg" src="images/team.jpg"></div>
