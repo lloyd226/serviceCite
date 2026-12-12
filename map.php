@@ -1,6 +1,8 @@
 <html>
     <head>
+		
         <title>Add a Map with Markers using HTML</title>
+		
         <style>
             gmp-map {
                 height: 90%;
@@ -12,10 +14,15 @@
                 padding: 0;
             }
         </style>
-        <script type="module" src="./index.js"></script>
+		<?php
+		    $envPath = dirname(__DIR__, 3) . '/.env';
+		    $env = parse_ini_file($envPath);
+		
+		    $googleMapsUrl = $env['MAP_API'];
+		?>
         <script
             async
-            src="https://maps.googleapis.com/maps/api/js?loading=async&key=YOUR_KEY&libraries=maps,marker">
+            src="<?= htmlspecialchars($googleMapsUrl, ENT_QUOTES, 'UTF-8') ?>">
 		</script>
     </head>
     <body>
