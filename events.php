@@ -201,19 +201,8 @@
             }
         </style>
         <?php
-            // ini_set('display_errors', 1);
-            // ini_set('display_startup_errors', 1);
-            // error_reporting(E_ALL);
-            $conn = new mysqli(
-                    "localhost",
-                    "u8h0b7asd6ofd",
-                    "whatdoyouwant",
-                    "dbxyaeanbse1np"
-                );
-
-            if ($conn->connect_error) {
-                die("Connection failed: " . $conn->connect_error);
-            }    
+            
+            require_once "loaddb.php";
             $sql = "SELECT * FROM Events";
             $result = $conn->query($sql);
 
