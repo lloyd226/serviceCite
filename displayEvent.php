@@ -374,7 +374,14 @@ if (
                                 ) ?>%">
                             </div>
                         </div>
-
+						
+						<div class="detailCard">
+						    <h3>Address</h3>
+						    <p>
+						        <?= htmlspecialchars($event['address']) ?>
+						    </p>
+						</div>
+						
                         <?php if (!isset($_SESSION['loggedIn'])): ?>
 
                             <a
