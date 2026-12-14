@@ -446,10 +446,27 @@ if (
                     <div class="mapSection">
 
                         <h2>Event Location</h2>
+						<?php
+						    $envPath = dirname(__DIR__, 3) . '/.env';
+						    $env = parse_ini_file($envPath);
+						
+						    $googleMapsUrl = $env['MAP_API'];
+						?>
+						<script
+				            async
+				            src="<?= htmlspecialchars($googleMapsUrl, ENT_QUOTES, 'UTF-8') ?>">
+						</script>
 
                         <div class="mapPlaceholder">
-
-                            MAP API GOES HERE
+							<gmp-map
+								id="map"
+					            center="37.5504, -122.3293"
+					            zoom="13"
+					            map-id="DEMO_MAP_ID">
+									<gmp-advanced-marker
+						                position="37.5542, -122.313057"
+						                title="San MAteo, CA"></gmp-advanced-marker>
+					        </gmp-map>
 
                         </div>
 
