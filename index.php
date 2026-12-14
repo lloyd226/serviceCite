@@ -115,6 +115,7 @@
 				margin-left: 100px;
 				padding: 50px;
 				border-top: 5px solid #23a66d;
+				color: inherit;
 			}
 
 			.host{
@@ -127,12 +128,14 @@
 				margin-right: 100px;
 				padding: 50px;
 				border-top: 5px solid #23a66d;
+				color: inherit;
 			}
 
 			.host h3, 
 			.volunteer h3, 
 			.content h1 {
 				text-align: center;
+				text-decoration: none; 
 			}
 			
 			.volunteer:hover{
@@ -140,6 +143,11 @@
 			}
 			.host:hover{
 				transform: translateY(-8px);
+			}
+			.tagline.tag {
+				font-size: 42px;
+				font-weight: bold;
+				text-align: center;
 			}
 
         </style>
@@ -174,25 +182,25 @@
         <div class="imageContainer two">
 			<img src="images/back.jpg" alt="Service Image 2" class="image two">
 			<div class="overlay"></div>
-			<div class="tagline"> Click here to volunteer </div>
+			<div class="tagline tag"> How to Help</div>
 		</div>
             
         <div class="container">
 			
-			<div class="volunteer">
+			<a class="volunteer" href="events.php">
 				<h3>Volunteer</h3>
 	            <p>
 	    			Make a difference in your community by discovering volunteer opportunities that align with your interests and passions. Whether you're looking to lend a helping hand, 						gain experience, or meet like-minded people, CivicCircle makes it easy to find events, get involved, and turn your time into meaningful impact.
 	            </p>
-			</div>
-			<div class="Host">
+			</a>
+			
+			<a class="Host" href="addEvent.php">
 				<h3>Host an Event</h3>
 				<p>
 	    			Have an idea or cause worth supporting? CivicCircle makes it easy for organizations and community members to create events and connect with volunteers who are ready to 					help. Post your opportunity, bring people together, and turn your vision into action. Every great community initiative starts with someone willing to lead.
 	            </p>
-			</div>
-        </div>
-
+        	</a>
+		</div>
 		<?php
             include 'footer.php';
         ?>

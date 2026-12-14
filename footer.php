@@ -20,10 +20,6 @@
 			height: 40px;
 			align-items: center;
 	  }
-    .userGreeting {
-      color: white;
-      font-weight: bold;
-    }
       nav {
         display: flex;
         justify-content: space-evenly;
@@ -37,11 +33,15 @@
       h1 {
         font-size: 22px;
       }
+	  .userGreeting {
+      	color: white;
+      	font-weight: bold;
+      }
 	  .footerNav {
-		color: black !important;;
+		color: black !important;
 	  }
     </style>
-    <?php include_once "session.php"; ?>
+	<?php include_once "session.php"; ?>
   </head>
   <body>
       <!-- Main Navigation Header -->
