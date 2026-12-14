@@ -1,3 +1,4 @@
+<?php require_once "session.php";?>
 <!DOCTYPE html>
 <html>
   <head>
@@ -140,27 +141,48 @@
         margin-bottom: 2rem;
         text-align: center;
       }
-    </style>
-    <script>
-      /*
-       * Hides the login choices and displays
-       * the login form for the selected login type
-       */
-      function showLoginForm(type) {
-        document.getElementById("iconContainer").style.display = "none";
-        document.getElementById("loginFormContainer").style.display = "flex";
-        document.getElementById("loginTitle").innerText = type + " Login";
-        document.getElementById("loginType").value = type;
+      .accountTypeGroup {
+          display: flex;
+          gap: 1rem;
+          margin-bottom: 1.5rem;
       }
 
-      /*
-       * Returns user to the original
-       * three login options screen
-       */
-      function showChoices() {
+      .accountCard {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          padding: 1.5rem;
+          border: 2px solid #e0e0e0;
+          border-radius: 16px;
+          background: #fafafa;
+          cursor: pointer;
+          transition: all 0.25s ease;
+          text-align: center;
+          position: relative;
+      }
+    </style>
+    <script>
+    function showLoginForm(type) {
+        document.getElementById("iconContainer").style.display = "none";
+        document.getElementById("loginFormContainer").style.display = "flex";
+
+        if (type === "New User") {
+            document.getElementById("loginTitle").innerText = "Create Account";
+            document.getElementById("newUserFields").style.display = "block";
+            document.getElementById("loginFields").style.display = "none";
+        } else {
+            document.getElementById("loginTitle").innerText = type + " Login";
+            document.getElementById("loginType").value = type;
+            document.getElementById("newUserFields").style.display = "none";
+            document.getElementById("loginFields").style.display = "block";
+        }
+    }
+
+    function showChoices() {
         document.getElementById("iconContainer").style.display = "flex";
         document.getElementById("loginFormContainer").style.display = "none";
-      }
+    }
     </script>
   </head>
 
@@ -195,35 +217,101 @@
         </div>
       </div>
     </div>
+    
     <!-- Hidden login form. Displayed after user selects a login type -->
     <div class="innerContainer" id="loginFormContainer">
       <h2 id="loginTitle"></h2>
-      <p class="loginSubtitle">
-        Sign in to access your account and community resources.
-      </p>
 
-      <form action="processLogin.php" method="post">
-        <input type="hidden" id="loginType" name="loginType" />
+      <!-- Existing Login Form -->
+      <form action="processLogin.php" method="post" id="loginFields">
+          <input type="hidden" id="loginType" name="loginType">
 
-        <input
-          type="text"
-          name="username"
-          placeholder="Username or Email"
-          required
-        />
+          <input
+              type="text"
+              name="username"
+              placeholder="Username or Email"
+              required
+          >
 
-        <input
-          type="password"
-          name="password"
-          placeholder="Password"
-          required
-        />
+          <input
+              type="password"
+              name="password"
+              placeholder="Password"
+              required
+          >
 
-        <button type="submit" class="login-btn">Sign In</button>
+          <button type="submit" class="login-btn">
+              Sign In
+          </button>
 
-        <button type="button" class="back-btn" onclick="showChoices()">
-          ← Back
-        </button>
+          <button type="button" class="back-btn" onclick="showChoices()">
+              ← Back
+          </button>
+      </form>
+
+      <!-- New User Registration Form -->
+      <form action="registerUser.php" method="post"
+            id="newUserFields"
+            style="display:none; width:100%;">
+
+          <input
+              type="text"
+              name="memberName"
+              placeholder="Full Name / Organization Name"
+              required
+          >
+
+          <input
+              type="email"
+              name="email"
+              placeholder="Email Address"
+              required
+          >
+
+          <input
+              type="password"
+              name="password"
+              placeholder="Create Password"
+              required
+          >
+
+          <div class="accountTypeGroup">
+              <label class="accountCard">
+                  <input
+                      type="radio"
+                      name="accountType"
+                      value="User"
+                      required
+                  >
+                  <span class="accountIcon">👤</span>
+                  <span class="accountTitle">Community Member</span>
+                  <span class="accountDesc">
+                      Sign up to discover and join service opportunities.
+                  </span>
+              </label>
+
+              <label class="accountCard">
+                  <input
+                      type="radio"
+                      name="accountType"
+                      value="Organization"
+                  >
+                  <span class="accountIcon">🏢</span>
+                  <span class="accountTitle">Organization</span>
+                  <span class="accountDesc">
+                      Create events and connect with volunteers.
+                  </span>
+              </label>
+          </div>
+
+          <button type="submit" class="login-btn">
+              Create Account
+          </button>
+
+          <button type="button" class="back-btn" onclick="showChoices()">
+              ← Back
+          </button>
+
       </form>
     </div>
     <?php include 'footer.php'; ?>

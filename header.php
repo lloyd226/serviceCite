@@ -1,3 +1,4 @@
+<?php require_once "session.php";?>
 <!DOCTYPE html>
 <html>
   <head>
@@ -28,15 +29,23 @@
 			height: 40px;
 			align-items: center;
 	  }
+      .headerRight {
+          display: flex;
+          align-items: center;
+          gap: 30px;
+          padding-right: 20px;
+      }
       nav {
-        display: flex;
-        justify-content: space-evenly;
-        padding-right: 10px;
-        width: 400px;
+          display: flex;
+          gap: 20px;
+      }
+      .welcomeMessage {
+          font-weight: 600;
+          white-space: nowrap;
       }
       nav a {
+        color: white;
         text-decoration: none;
-		color: inherit;
       }
       nav a:hover {
         opacity: 0.8;
@@ -44,23 +53,39 @@
       h1 {
         font-size: 22px;
       }
-	  .headernav {
-		  color: white;
-	  }
     </style>
+    
   </head>
   <body>
     <!-- Main Navigation Header -->
     <header>
-      <h1 class="logo"> <img class="logoImg" src="images/logo.png"> <span>ServiceCite </span></h1>
-      <nav class="headernav">
-        <a href="index.php">Home</a>
-        <a href="events.php">Events</a>
-        <a href="calendar.php">Calendar</a>
-        <a href="login.php">Login</a>
-        <a href="addEvent.php">Add Event</a>
-		<a href="map.php">Map</a> 
-      </nav>
+        <h1 class="logo">
+            <img class="logoImg" src="images/logo.png">
+            <span>ServiceCite</span>
+        </h1>
+
+        <div class="headerRight">
+
+            <?php if(isset($_SESSION['loggedIn'])): ?>
+                <span class="welcomeMessage">
+                    Welcome, <?= htmlspecialchars($_SESSION['name']) ?>
+                </span>
+            <?php endif; ?>
+
+            <nav>
+                <a href="index.php">Home</a>
+                <a href="events.php">Events</a>
+                <a href="calendar.php">Calendar</a>
+                <a href="map.php">Map</a>
+
+                <?php if(isset($_SESSION['loggedIn'])): ?>
+                    <a href="addEvent.php">Add Event</a>
+                    <a href="logout.php">Sign Out</a>
+                <?php else: ?>
+                    <a href="login.php">Login</a>
+                <?php endif; ?>
+            </nav>
+        </div>
     </header>
   </body>
 </html>

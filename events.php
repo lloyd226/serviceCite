@@ -1,3 +1,4 @@
+<?php require_once "session.php";?>
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -220,6 +221,7 @@
             $events = [];
             while($row = $result->fetch_assoc()) {
                             $events[] = [
+                                "eventId" => $row['eventId'],
                                 "eventName" => $row['eventName'],
                                 "type" => $row['type'],
                                 "description" => $row['description'],
@@ -231,6 +233,7 @@
                         }
             class Event {
                 public static function render(
+                    $eventId,
                     $image,
                     $type,
                     $title,
@@ -282,7 +285,7 @@
                                 </div>
                             </div>
 
-                            <a href='#' class='event-button'>Learn More</a>
+                            <a href=\"displayEvent.php?id={$eventId}\" class='event-button'> Learn More </a>
                         </div>
                     </div>";
                 }
@@ -390,6 +393,7 @@
                     else {
                         foreach($events as $event) {
                             echo Event::render(
+                                    $event['eventId'],
                                     "images/fundraiser.png",
                                     $event['type'],
                                     $event['eventName'],
@@ -401,18 +405,6 @@
                                 );
                         }
                     }
-                    // echo Event::render("fundraiser.png", "Clothing Drive", "Winter Clothing Collection", "Donate gently used clothing to help individuals and
-                    //     families stay warm during the colder months.");
-                    // echo Event::render("fundraiser.png", "Clothing Drive", "Winter Clothing Collection", "Donate gently used clothing to help individuals and
-                    //     families stay warm during the colder months.");
-                    // echo Event::render("fundraiser.png", "Clothing Drive", "Winter Clothing Collection", "Donate gently used clothing to help individuals and
-                    //     families stay warm during the colder months.");
-                    // echo Event::render("fundraiser.png", "Clothing Drive", "Winter Clothing Collection", "Donate gently used clothing to help individuals and
-                    //     families stay warm during the colder months.");
-                    // echo Event::render("fundraiser.png", "Clothing Drive", "Winter Clothing Collection", "Donate gently used clothing to help individuals and
-                    //     families stay warm during the colder months.");
-                    // echo Event::render("fundraiser.png", "Clothing Drive", "Winter Clothing Collection", "Donate gently used clothing to help individuals and
-                    //     families stay warm during the colder months.");
                 ?>
 
             </div>
