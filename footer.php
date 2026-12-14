@@ -34,7 +34,7 @@
         font-size: 22px;
       }
 	  .footerNav {
-		color: black !important;;
+		color: black !important;
 	  }
     </style>
   </head>

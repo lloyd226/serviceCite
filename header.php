@@ -35,8 +35,8 @@
         width: 400px;
       }
       nav a {
-        color: white;
         text-decoration: none;
+		color: inherit;
       }
       nav a:hover {
         opacity: 0.8;
@@ -44,13 +44,16 @@
       h1 {
         font-size: 22px;
       }
+	  .headernav {
+		  color: white;
+	  }
     </style>
   </head>
   <body>
     <!-- Main Navigation Header -->
     <header>
       <h1 class="logo"> <img class="logoImg" src="images/logo.png"> <span>ServiceCite </span></h1>
-      <nav>
+      <nav class="headernav">
         <a href="index.php">Home</a>
         <a href="events.php">Events</a>
         <a href="calendar.php">Calendar</a>
