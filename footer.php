@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html>
-  <head>
+
     <style>
       footer {
         display: flex;
@@ -42,8 +40,8 @@
 	  }
     </style>
 	<?php include_once "session.php"; ?>
-  </head>
-  <body>
+
+
       <!-- Main Navigation Header -->
       <footer>
         <h1 class="logo">ServiceCite</h1>
@@ -77,5 +75,3 @@
             <?php endif; ?>
         </nav>
     </footer>
-  </body>
-</html>

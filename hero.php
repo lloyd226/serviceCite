@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html>
-  <head>
+
     <style>
       body {
         margin: 0;
@@ -34,8 +32,7 @@
         width: 100%;
       }
     </style>
-  </head>
-  <body>
+
     <!-- Hero Section -->
     <div class="imageContainer">
       <img src="images/back1.jpg" alt="Service Image" class="heroImg" />
@@ -45,5 +42,4 @@
         Through Service
       </div>
     </div>
-  </body>
-</html>
+

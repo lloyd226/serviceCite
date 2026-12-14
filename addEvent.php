@@ -49,7 +49,7 @@
       input,
       select,
       textarea {
-        width: 100%;
+        width: 95%;
         padding: 12px;
         border: 1px solid #ddd;
         border-radius: 10px;

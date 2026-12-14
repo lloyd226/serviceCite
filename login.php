@@ -2,9 +2,39 @@
 <!DOCTYPE html>
 <html>
   <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
     <title>Login Page</title>
-    <link rel="stylesheet" href="./style.css" />
     <style>
+      @media (max-width: 835px) {
+        #loginOptions {
+            flex-direction: column;
+            align-items: center;
+        }
+        .innerContainer {
+            width: 95%;
+            padding: 1rem;
+            box-sizing: border-box;
+        }
+
+        .circle {
+            width: 180px;
+            height: 180px;
+        }
+
+        .loginPic {
+            max-width: 130px;
+            max-height: 130px;
+        }
+
+        .accountTypeGroup {
+            flex-direction: column;
+        }
+
+        #loginFormContainer {
+            padding: 1.5rem;
+        }
+      }
       body {
         background: linear-gradient(135deg, #f4f8f2, #e8f5e9);
         font-family: "Segoe UI", Arial, sans-serif;
@@ -23,6 +53,7 @@
         backdrop-filter: blur(10px);
         border-radius: 24px;
         box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        height: 90%;
       }
       .loginContainer {
         display: flex;
