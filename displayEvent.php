@@ -443,30 +443,89 @@ if (
                     <div class="mapSection">
 
                         <h2>Event Location</h2>
-						<?php
-						    $envPath = dirname(__DIR__, 3) . '/.env';
-						    $env = parse_ini_file($envPath);
-						
-						    $googleMapsUrl = $env['MAP_API'];
-						?>
-						<script
-				            async
-				            src="<?= htmlspecialchars($googleMapsUrl, ENT_QUOTES, 'UTF-8') ?>">
-						</script>
+							<?php
+							    $envPath = dirname(__DIR__, 3) . '/.env';
+							    $env = parse_ini_file($envPath);
+							
+							    $googleMapsUrl = $env['MAP_API'];
+							
+							    // Retrieve the API key from existing Google Maps URL
+							    $mapParams = [];
+							    parse_str(parse_url($googleMapsUrl, PHP_URL_QUERY), $mapParams);
+							    $apiKey = $mapParams['key'] ?? '';
+							
+							    // Get the event address
+							    $eventAddress = $event['address'];
 
-                        <div class="mapPlaceholder">
-							<gmp-map
-								id="map"
-					            center="37.5504, -122.3293"
-					            zoom="13"
-					            map-id="DEMO_MAP_ID">
-									<gmp-advanced-marker
-						                position="37.5542, -122.313057"
-						                title="San MAteo, CA"></gmp-advanced-marker>
-					        </gmp-map>
-
-                        </div>
-
+							    // Default coordinates if geocoding fails
+							    $latitude = 37.5504;
+							    $longitude = -122.3293;
+							
+							    // Convert address into coordinates using Geocoding API v4
+							    if (!empty($apiKey) && !empty($eventAddress)) {
+							
+							        $geocodeUrl =
+							            'https://geocode.googleapis.com/v4/geocode/address/'
+							            . rawurlencode($eventAddress);
+							
+							        $ch = curl_init($geocodeUrl);
+							        curl_setopt_array($ch, [
+							            CURLOPT_RETURNTRANSFER => true,
+							            CURLOPT_HTTPHEADER => [
+							                'X-Goog-Api-Key: ' . $apiKey
+							            ],
+							            CURLOPT_TIMEOUT => 15
+							        ]);
+							
+							        $response = curl_exec($ch);
+							        $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+							
+							        if ($response === false) {
+							            error_log('Geocoding cURL Error: ' . curl_error($ch));
+							        }
+							        curl_close($ch);
+			
+							        if ($httpCode === 200 && $response !== false) {
+							
+							            $data = json_decode($response, true);
+										
+							            if (!empty($data['results'][0]['location'])) {
+							
+							                $latitude =
+							                    $data['results'][0]['location']['latitude'];
+							
+							                $longitude =
+							                    $data['results'][0]['location']['longitude'];
+							
+							            } else {
+							                error_log('No coordinates found for: ' . $eventAddress);
+							            }
+							        } else {
+							            error_log('Geocoding API Error: ' . $response);
+							        }
+							    }
+							
+							    // Format coordinates for Google Maps
+							    $mapCenter = $latitude . ', ' . $longitude;
+							?>
+							
+							<!-- Load Google Maps -->
+							<script
+							    async
+							    src="<?= htmlspecialchars($googleMapsUrl, ENT_QUOTES, 'UTF-8') ?>">
+							</script>
+							
+							<div class="mapPlaceholder">
+							    <gmp-map
+							        id="map"
+							        center="<?= htmlspecialchars($mapCenter, ENT_QUOTES, 'UTF-8') ?>"
+							        zoom="15"
+							        map-id="DEMO_MAP_ID">
+							        <gmp-advanced-marker
+							            position="<?= htmlspecialchars($mapCenter, ENT_QUOTES, 'UTF-8') ?>"
+							            title="Event Location"></gmp-advanced-marker>
+							    </gmp-map>
+							</div>
                     </div>
 
                 </div>
