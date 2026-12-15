@@ -74,7 +74,6 @@
       .row .form-group {
         flex: 1;
       }
-      /* BUTTONS */
       .button-row {
         display: flex;
         justify-content: flex-end;
