@@ -7,6 +7,7 @@
         background-color: gray;
         color: black;
         align-items: center;
+		font-family: "Segoe UI", Arial, sans-serif;
       }
 	  .logo {
         	padding-left: 20px;
@@ -22,7 +23,7 @@
         display: flex;
         justify-content: space-evenly;
         padding-right: 10px;
-        width: 400px;
+		align-items: center;
       }
       a {
         text-decoration: none;
@@ -34,6 +35,7 @@
 	  .userGreeting {
       	color: white;
       	font-weight: bold;
+		text-align: center;
       }
 	  .footerNav {
 		color: black !important;
@@ -44,13 +46,14 @@
 
       <!-- Main Navigation Header -->
       <footer>
-        <h1 class="logo">ServiceCite</h1>
+		<a href="index.php" class="homelink">
+        	<h1 class="logo">ServiceCite</h1>
+		</a>
 
         <nav class="footerNav">
             <a href="index.php">Home</a>
             <a href="events.php">Events</a>
             <a href="calendar.php">Calendar</a>
-            <a href="map.php">Map</a>
 
             <?php if(isset($_SESSION['loggedIn'])): ?>
 

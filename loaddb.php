@@ -5,7 +5,7 @@
     
 
     $envPath = dirname(__DIR__, 3) . '/.env';
-	$en v = parse_ini_file($envPath);
+	$env = parse_ini_file($envPath);
 
     $conn = new mysqli(
         $env['DB_HOST'],

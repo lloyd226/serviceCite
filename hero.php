@@ -53,4 +53,3 @@
 		<div class="tag2">Supporting the Greater Boston Community Through Service </div>
       </div>
     </div>
-

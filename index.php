@@ -150,6 +150,27 @@
 				text-align: center;
 			}
 
+			@media (max-width: 1300px) {
+				.container {
+					flex-direction: column;
+				}
+				.workImg {
+					width: 100%;
+					border-radius: 0 0 16px 0;
+				}
+				.volunteer, 
+				.host{
+					margin: auto;
+					margin-top: 50px;
+				}
+			}
+
+			@media (max-width: 900px) {
+				.volunteer, 
+				.host{
+					width: 300px;
+				}
+			}
         </style>
     </head>
 
@@ -173,7 +194,7 @@
 			<div class="content">
 				<h1 class="titles"> Who we are</h1>
 		        <p class="paragraph">
-		            Service Cite is a community-driven platform dedicated to bringing people together through service and meaningful action. We connect individuals with local organizations, community initiatives, and volunteer opportunities, making it easier to discover causes, get involved, and give back. Whether someone is looking to volunteer their time, develop new skills, or support an organization making a difference, Service Cite provides a centralized space to find opportunities and build connections. Our goal is to strengthen communities by encouraging collaboration, making service more accessible, and helping people turn their willingness to help into meaningful action. We believe that everyone has something valuable to contribute and that even the smallest efforts can create a lasting impact when people work together.
+		            Service Cite is a community-driven platform dedicated to bringing people together through service and meaningful action. We connect individuals with local organizations, 					community initiatives, and volunteer opportunities, making it easier to discover causes, get involved, and give back. Service Cite provides a centralized space to find 					opportunities, build connections, and support organizations making a difference. Our goal is to strengthen communities by making service more accessible and inspiring 						people to turn small acts of kindness into lasting impact.
 		        </p>
 			</div>
 			<div class="container work"> <img class="workImg" src="images/team.jpg"></div>

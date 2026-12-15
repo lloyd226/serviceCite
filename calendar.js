@@ -10,11 +10,9 @@ document.addEventListener("DOMContentLoaded", function () {
       right: "dayGridMonth,timeGridWeek,listMonth",
     },
 
-    events: "events.php",
-
-    eventClick: function (info) {
-      alert(info.event.title);
-    },
+    // Events come from the database via calendar.php.
+    // Clicking one opens its displayEvent.php page.
+    events: calendarEvents, 
   });
 
   calendar.render();
