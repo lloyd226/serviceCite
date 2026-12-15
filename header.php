@@ -122,7 +122,8 @@
     
   </head>
   <body>
-    <!-- Main Navigation Header -->
+	  
+    <!-- Main Navigation Header (Used on all pages except index) -->
     <header>
         <h1 class="logo">
 			<a href="index.php" class="homelink">
@@ -133,6 +134,7 @@
 
         <div class="headerRight">
 
+			<!-- If user is logged in, display welcome message  -->
 		    <?php if(isset($_SESSION['loggedIn'])): ?>
 		        <span class="welcomeMessage">
 		            Welcome, <?= htmlspecialchars($_SESSION['name']) ?>
@@ -150,10 +152,13 @@
 		        <a href="index.php">Home</a>
 		        <a href="events.php">Events</a>
 		        <a href="calendar.php">Calendar</a>
-		
+
+				<!-- Display addEvent and logout links if user is logged in -->
 		        <?php if(isset($_SESSION['loggedIn'])): ?>
 		            <a href="addEvent.php">Add Event</a>
 		            <a href="logout.php">Sign Out</a>
+
+				<!-- Else, display login link -->
 		        <?php else: ?>
 		            <a href="login.php">Login</a>
 		        <?php endif; ?>
