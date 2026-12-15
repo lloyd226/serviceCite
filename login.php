@@ -37,7 +37,6 @@
       }
       body {
         background: linear-gradient(135deg, #f4f8f2, #e8f5e9);
-        font-family: "Segoe UI", Arial, sans-serif;
         margin: 0;
         min-height: 100vh;
       }
