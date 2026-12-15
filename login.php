@@ -193,6 +193,11 @@
       }
     </style>
     <script>
+    /*Name: showLoginForm
+      Description: Swaps login page html to the user login form based on what type
+      Inputs: type - Either new user, user or organization, for display purposes
+      Outputs: None, changes html directly
+    */
     function showLoginForm(type) {
         document.getElementById("iconContainer").style.display = "none";
         document.getElementById("loginFormContainer").style.display = "flex";
@@ -209,6 +214,11 @@
         }
     }
 
+    /*Name: showChoices
+      Description: Swaps login page to login choice display
+      Inputs: type - Either new user, user or organization, for display purposes
+      Outputs: None, changes html directly
+    */
     function showChoices() {
         document.getElementById("iconContainer").style.display = "flex";
         document.getElementById("loginFormContainer").style.display = "none";
@@ -217,7 +227,6 @@
   </head>
 
   <body>
-    <!-- Places header at the top  -->
     <?php include 'header.php'; include 'hero.php' ?>
     <div class="innerContainer" id="iconContainer">
       <div style="text-align: center">
