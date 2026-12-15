@@ -1,8 +1,10 @@
 <?php
 
+//Load in current user session and db
 require_once "session.php";
 require_once "loaddb.php";
 
+//If we didn't receive an event id from the previous page, back out
 if (!isset($_GET['id'])) {
     header("Location: events.php");
     exit();
@@ -10,15 +12,16 @@ if (!isset($_GET['id'])) {
 
 $eventId = (int)$_GET['id'];
 
+//Pull event out of the db
 $stmt = $conn->prepare(
     "SELECT * FROM Events WHERE eventId = ?"
 );
-
 $stmt->bind_param("i", $eventId);
 $stmt->execute();
 
 $result = $stmt->get_result();
 
+//Event not in db? Back out
 if ($result->num_rows === 0) {
     echo $eventId;
     header("Location: events.php");
@@ -29,26 +32,25 @@ $event = $result->fetch_assoc();
 
 $isRegistered = false;
 
+//If the user is logged in, do this
 if (
     isset($_SESSION['loggedIn']) &&
     isset($_SESSION['userId']) &&
     $_SESSION['accountType'] === "User"
 ) {
 
+	//Check if the user is in the Attendance db and set that value to isRegistered
     $checkStmt = $conn->prepare(
         "SELECT * FROM Attendance
          WHERE eveId = ?
          AND memId = ?"
     );
-
     $checkStmt->bind_param(
         "ii",
         $eventId,
         $_SESSION['userId']
     );
-
     $checkStmt->execute();
-
     $isRegistered =
         $checkStmt->get_result()->num_rows > 0;
 
@@ -252,33 +254,22 @@ if (
 
     <body>
 
-        <?php
-        include "header.php";
-        include "hero.php";
-        ?>
+        <?php include "header.php"; include "hero.php"; ?>
+
+		<!-- If registered is set, display an alert -->
         <?php if (isset($_GET['registered'])): ?>
             <script>
                 alert("Successfully registered for this event!");
             </script>
         <?php endif; ?>
 
-        <?php if (isset($_GET['alreadyregistered'])): ?>
-            <script>
-                alert("You are already registered for this event.");
-            </script>
-        <?php endif; ?>
-
+		<!-- If unregistered is set, display an alert -->
         <?php if (isset($_GET['unregistered'])): ?>
             <script>
                 alert("You have been removed from this event.");
             </script>
         <?php endif; ?>
 
-        <?php if (isset($_GET['notregistered'])): ?>
-            <script>
-                alert("You were not registered for this event.");
-            </script>
-        <?php endif; ?>
         <div class="eventContainer">
 
             <div class="eventCard">
@@ -339,6 +330,7 @@ if (
                         <div class="detailCard">
                             <h3>Spots Remaining</h3>
                             <p>
+								<!-- Signed up cant be negative -->
                                 <?= max(
                                     0,
                                     $event['needed'] - $event['signedUp']
@@ -372,9 +364,11 @@ if (
                                     ),
                                     100
                                 ) ?>%">
+								<!-- ^ Gates progress bar at 100 fill -->
                             </div>
                         </div>
 
+						<!-- If user isn't logged in, change the register button -->
                         <?php if (!isset($_SESSION['loggedIn'])): ?>
 
                             <a
@@ -384,12 +378,14 @@ if (
                                 Login To Register
                             </a>
 
+						<!-- If the user is an organization, they can't register -->
                         <?php elseif ($_SESSION['accountType'] === 'Organization'): ?>
 
                             <p class="orgMessage">
                                 Organizations cannot register for events.
                             </p>
 
+						<!-- If the user is already registered, indicate that -->
                         <?php elseif ($isRegistered): ?>
 
                             <div class="registeredButton">
@@ -417,6 +413,7 @@ if (
 
                             </form>
 
+						<!-- Else, (user is not registered) do this -->
                         <?php else: ?>
 
                             <form
