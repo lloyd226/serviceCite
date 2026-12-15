@@ -55,6 +55,7 @@
             <a href="events.php">Events</a>
             <a href="calendar.php">Calendar</a>
 
+			<!-- If user is logged in, make add event button visible and show welcome message -->
             <?php if(isset($_SESSION['loggedIn'])): ?>
 
                 <?php if(
@@ -71,6 +72,7 @@
 
                 <a href="logout.php">Sign Out</a>
 
+			<!-- Else, only show login -->
             <?php else: ?>
 
                 <a href="login.php">Login</a>
