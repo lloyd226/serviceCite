@@ -1,5 +1,6 @@
 <?php
 
+    //Load in session
     require_once 'session.php';
 
     // Clear all session variables
