@@ -270,6 +270,20 @@ if (
             </script>
         <?php endif; ?>
 
+		<!-- If alreadyregistered is set, display an alert (protection from manual url changes) -->
+		<?php if (isset($_GET['alreadyregistered'])): ?> 
+			<script> 
+				alert("You are already registered for this event."); 
+			</script> 
+		<?php endif; ?>
+
+		<!-- If notregistered is set, display an alert (protection from manual url changes) -->
+		<?php if (isset($_GET['notregistered'])): ?> 
+			<script> 
+				alert("You were not registered for this event."); 
+			</script> 
+		<?php endif; ?>
+
         <div class="eventContainer">
 
             <div class="eventCard">
