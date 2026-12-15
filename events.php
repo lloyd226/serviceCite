@@ -201,12 +201,15 @@
             }
         </style>
         <?php
-            
+            //Load the db 
             require_once "loaddb.php";
+
+            //Pull events
             $sql = "SELECT * FROM Events";
             $result = $conn->query($sql);
-
             $events = [];
+
+            //Populate the events array with each necessary field
             while($row = $result->fetch_assoc()) {
                             $events[] = [
                                 "eventId" => $row['eventId'],
@@ -219,7 +222,11 @@
                                 "time" => $row['time']
                             ];
                         }
-            class Event {
+
+            //Class for element rendering
+            class Event {    
+                
+                //Render function
                 public static function render(
                     $eventId,
                     $image,
@@ -231,6 +238,8 @@
                     $date,
                     $time
                 ) {
+                    
+                    //Strips chars for script inject protection
                     $title = htmlspecialchars($title);
                     $description = htmlspecialchars($description);
                     $type = htmlspecialchars($type);
@@ -280,6 +289,7 @@
             }
         ?>
         <script>
+            //On page load, set up the filters 
             document.addEventListener("DOMContentLoaded", () => {
             
                 const buttons = document.querySelectorAll(".category-btn");
@@ -364,6 +374,7 @@
             
             <div class="events-grid">
                 <?php 
+                    //If there are no events, update the page to reflect that 
                     if (count($events) == 0) {
                         echo "
                         <div class='empty-events'>
@@ -379,6 +390,7 @@
                         </div>";
                     }
                     else {
+                        //Else, render the events from the events array
                         foreach($events as $event) {
                             echo Event::render(
                                     $event['eventId'],
