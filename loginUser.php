@@ -1,7 +1,9 @@
 <?php
 
+    //Load session
     require_once 'session.php';
 
+    //Exportable login function, allows for other pages to log in users
     function loginUser($user, $accountType)
     {
         $start = "member";
